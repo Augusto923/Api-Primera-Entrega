@@ -20,12 +20,16 @@ router.get("/:pid", async (req, res) => {
 
 /* POST - nuevo producto */
 router.post("/", async (req, res) => {
-  const newProduct = req.body;
-  const product = await productManager.addProduct(newProduct);
+  const productData = req.body;
+  const product = await productManager.addProduct(productData);
+
+  // Notificar a todos los clientes WebSocket
+  req.io.emit("update-products");
+
   res.status(201).json(product);
 });
 
-/* Actualizar producto */
+/* PUT - actualizar producto */
 router.put("/:pid", async (req, res) => {
   const updated = await productManager.updateProduct(req.params.pid, req.body);
   updated
@@ -33,12 +37,17 @@ router.put("/:pid", async (req, res) => {
     : res.status(404).json({ message: "Producto no encontrado" });
 });
 
-/* Borrar/Eliminar producto */
+/* DELETE - eliminar producto */
 router.delete("/:pid", async (req, res) => {
   const deleted = await productManager.deleteProduct(req.params.pid);
-  deleted
-    ? res.json({ message: "Producto eliminado" })
-    : res.status(404).json({ message: "Producto no encontrado" });
+
+  if (!deleted)
+    return res.status(404).json({ message: "Producto no encontrado" });
+
+  // Notificar por WebSocket
+  req.io.emit("update-products");
+
+  res.json({ message: "Producto eliminado" });
 });
 
 export default router;

@@ -1,19 +1,14 @@
 [
   {
-    "id": 1,
-    "status": true
-  },
-  {
     "id": 2,
     "status": true,
-    "title": "Zapatillas Nike",
-    "description": "Modelo Air Max",
-    "code": "NK123",
-    "price": 50000,
-    "stock": 10,
-    "category": "calzado",
-    "thumbnails": [
-      "img1.jpg"
-    ]
+    "title": "Court Classic Street Hombre",
+    "price": 87499
+  },
+  {
+    "id": 3,
+    "status": true,
+    "title": "Puma RS-X",
+    "price": 89599
   }
 ]

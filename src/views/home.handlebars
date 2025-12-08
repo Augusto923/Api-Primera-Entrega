@@ -1,0 +1,34 @@
+{{!-- Layout --}}
+{{!< layouts/main}}
+
+<h1 class="mb-4 text-primary">Lista de productos</h1>
+
+{{#if products.length}}
+  <div class="row g-3">
+    {{#each products}}
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-dark">{{this.title}}</h5>
+
+            {{#if this.price}}
+              <p class="card-text">Precio: <strong>${{this.price}}</strong></p>
+            {{/if}}
+
+            {{#if this.category}}
+              <p class="text-secondary mb-0">Categoría: {{this.category}}</p>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <p class="text-muted">No hay productos cargados.</p>
+{{/if}}
+
+<hr class="my-4">
+
+<a href="/realtimeproducts" class="btn btn-primary">
+  Ir a productos en tiempo real
+</a>

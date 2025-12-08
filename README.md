@@ -1,127 +1,106 @@
-# 📝 Primera Entrega del Proyecto BackEnd  
-## 📦 API de Productos y Carritos — Primera Entrega
+📝 README — Segunda Entrega (Versión Resumida)
+🚀 Descripción
 
-Este proyecto implementa una **API REST** desarrollada con **Node.js** y **Express**, cumpliendo con los requisitos de la Primera Entrega del curso Backend.  
-La API permite **administrar productos y carritos de compra**, utilizando **persistencia en archivos JSON** mediante un `ProductManager` y un `CartManager`.
+Proyecto desarrollado con Node.js, Express, Handlebars y Socket.io, correspondiente a la Segunda Entrega del Proyecto Backend.
+Incluye:
 
----
+API REST de productos y carritos
 
-## 🚀 Tecnologías utilizadas
-- Node.js  
-- Express  
-- File System (`fs/promises`)  
-- ECMAScript Modules (`"type": "module"`)
+Motor de plantillas Handlebars
 
----
+Actualización en tiempo real con WebSockets
 
-## ▶️ Cómo ejecutar el proyecto
+Persistencia en archivos JSON
 
-### 1️⃣ Clonar el repositorio
-```bash
-git clone <URL_DEL_REPO>
-cd api
-2️⃣ Instalar dependencias
-bash
-Copiar código
+Vistas dinámicas: Home y Productos en Tiempo Real
+
+📦 Tecnologías
+
+Node.js
+
+Express
+
+Handlebars
+
+Socket.io
+
+File System (fs/promises)
+
+ECMAScript Modules
+
+▶️ Ejecución del proyecto
 npm install
-3️⃣ Ejecutar el servidor
-bash
-Copiar código
 npm start
-El servidor correrá en:
 
-arduino
-Copiar código
+
+Servidor disponible en:
+
 http://localhost:8080
+
 📁 Estructura del proyecto
-bash
-Copiar código
 /src
   /data
-    products.json
-    carts.json
   /managers
-    ProductManager.js
-    CartManager.js
   /routes
-    products.router.js
-    carts.router.js
+  /public
+  /views
 server.js
-package.json
-README.md
-🛒 Rutas de Productos — /api/products
-🟢 GET /api/products/
-Obtiene todos los productos.
 
-🟢 GET /api/products/:pid
-Obtiene un producto específico por su ID.
-Ejemplo:
+🛍️ Rutas de Productos — /api/products
 
-bash
-Copiar código
-GET /api/products/2
-🟢 POST /api/products/
-Crea un nuevo producto (el id se autogenera).
+GET / → Listar productos
 
-Campos requeridos:
+GET /:pid → Obtener producto por ID
 
-json
-Copiar código
-{
-  "title": "Zapatillas Nike",
-  "description": "Modelo Air Max",
-  "code": "NK123",
-  "price": 50000,
-  "status": true,
-  "stock": 10,
-  "category": "calzado",
-  "thumbnails": ["img1.jpg"]
-}
-🟢 PUT /api/products/:pid
-Actualiza los campos de un producto (excepto el id).
+POST / → Crear producto
 
-🟢 DELETE /api/products/:pid
-Elimina un producto por ID.
+PUT /:pid → Actualizar producto
 
-🛍️ Rutas de Carritos — /api/carts
-🟢 POST /api/carts/
-Crea un carrito vacío.
-Devuelve:
+DELETE /:pid → Eliminar producto
 
-json
-Copiar código
-{
-  "id": 1,
-  "products": []
-}
-🟢 GET /api/carts/:cid
-Obtiene los productos de un carrito específico.
+🛒 Rutas de Carritos — /api/carts
 
-🟢 POST /api/carts/:cid/product/:pid
-Agrega un producto al carrito.
+POST / → Crear carrito
 
-Comportamiento:
+GET /:cid → Obtener productos del carrito
 
-Si el producto no existe → se agrega con quantity: 1.
+POST /:cid/product/:pid → Agregar producto al carrito
 
-Si ya existe → se incrementa su quantity.
+🖼 Vistas con Handlebars
 
-Ejemplo:
+Home (/)
+Lista estática de productos.
 
-bash
-Copiar código
-POST /api/carts/1/product/2
+RealTime Products (/realtimeproducts)
+
+Lista actualizada automáticamente
+
+Formulario para agregar
+
+Botones para eliminar
+
+Cambios en tiempo real mediante WebSockets
+
+🔄 Actualización en tiempo real
+
+Cada vez que se crea o elimina un producto:
+
+El servidor emite io.emit("update-products")
+
+La vista /realtimeproducts se actualiza automáticamente
+
+Incluye animaciones suaves (fade-in / fade-out)
+
 💾 Persistencia
-La información se almacena en:
 
-bash
-Copiar código
+Los datos se guardan en:
+
 src/data/products.json
 src/data/carts.json
-La API utiliza:
 
-ProductManager para gestionar productos
 
-CartManager para gestionar carritos
+Gestionados por:
 
-Ambos realizan lectura/escritura asíncrona con fs/promises
+ProductManager
+
+CartManager
