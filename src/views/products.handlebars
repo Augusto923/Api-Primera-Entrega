@@ -1,0 +1,56 @@
+{{!< layouts/main}}
+
+<h1 class="mb-4">Productos</h1>
+
+<div class="row">
+  {{#each products}}
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5>{{this.title}}</h5>
+          <p><strong>${{this.price}}</strong></p>
+
+          <a href="/products/{{this._id}}" class="btn btn-outline-primary btn-sm">
+            Ver detalle
+          </a>
+
+          <button
+            class="btn btn-success btn-sm"
+            onclick="addToCart('{{this._id}}')">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  {{/each}}
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}" class="btn btn-secondary">Anterior</a>
+  {{/if}}
+
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}" class="btn btn-secondary">Siguiente</a>
+  {{/if}}
+</div>
+
+<script>
+  async function addToCart(pid) {
+    const cartId = localStorage.getItem("cartId");
+
+    if (!cartId) {
+      const res = await fetch("/api/carts", { method: "POST" });
+      const cart = await res.json();
+      localStorage.setItem("cartId", cart._id);
+    }
+
+    await fetch(`/api/carts/${localStorage.getItem("cartId")}/product/${pid}`, {
+      method: "POST"
+    });
+
+    alert("Producto agregado al carrito");
+  }
+</script>

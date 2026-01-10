@@ -2,6 +2,7 @@
 //npm init -y
 //node server.js
 
+import mongoose from "mongoose";
 import express from "express";
 import productsRouter from "./src/routes/products.router.js";
 import cartsRouter from "./src/routes/carts.router.js";
@@ -33,6 +34,10 @@ app.use(express.static(path.join(__dirname, "/src/public")));
 
 // Rutas vistas
 app.use("/", viewsRouter);
+
+mongoose.connect("mongodb://127.0.0.1:27017/ecommerce")
+  .then(() => console.log("🤗 MongoDB conectado"))
+  .catch(err => console.error("☠️ Error Mongo:", err));
 
 // Servidor HTTP
 const httpServer = app.listen(PORT, () => {

@@ -1,56 +1,51 @@
-📝 README — Segunda Entrega (Versión Resumida)
+📝 README — Entrega Final Proyecto Backend
+
 🚀 Descripción
 
-Proyecto desarrollado con Node.js, Express, Handlebars y Socket.io, correspondiente a la Segunda Entrega del Proyecto Backend.
-Incluye:
+Proyecto Backend desarrollado con Node.js y Express, correspondiente a la **Entrega Final**.  
+Implementa una API REST de productos y carritos utilizando **MongoDB como sistema de persistencia**, junto con vistas dinámicas en Handlebars.
 
-API REST de productos y carritos
+Incluye paginación, filtros, ordenamiento de productos y gestión completa de carritos.  
+Además, cuenta con una vista de productos en tiempo real mediante Socket.io.
 
-Motor de plantillas Handlebars
-
-Actualización en tiempo real con WebSockets
-
-Persistencia en archivos JSON
-
-Vistas dinámicas: Home y Productos en Tiempo Real
+---
 
 📦 Tecnologías
 
-Node.js
+- Node.js
+- Express
+- MongoDB
+- Mongoose
+- Handlebars
+- Socket.io
+- Bootstrap 5
+- ECMAScript Modules
 
-Express
+---
 
-Handlebars
+▶️ Ejecución
 
-Socket.io
-
-File System (fs/promises)
-
-ECMAScript Modules
-
-▶️ Ejecución del proyecto
+```bash
 npm install
 npm start
 
-
-Servidor disponible en:
-
+Servidor:
 http://localhost:8080
 
-📁 Estructura del proyecto
+📁 Estructura
 /src
-  /data
-  /managers
+  /dao
+  /models
   /routes
   /public
   /views
 server.js
 
-🛍️ Rutas de Productos — /api/products
+🛍️ API Productos — /api/products
 
-GET / → Listar productos
+GET / → Listado con paginación, filtros y ordenamiento
 
-GET /:pid → Obtener producto por ID
+GET /:pid → Producto por ID
 
 POST / → Crear producto
 
@@ -58,49 +53,28 @@ PUT /:pid → Actualizar producto
 
 DELETE /:pid → Eliminar producto
 
-🛒 Rutas de Carritos — /api/carts
+🛒 API Carritos — /api/carts
 
 POST / → Crear carrito
 
-GET /:cid → Obtener productos del carrito
+GET /:cid → Ver carrito (populate)
 
-POST /:cid/product/:pid → Agregar producto al carrito
+POST /:cid/product/:pid → Agregar producto
 
-🖼 Vistas con Handlebars
+PUT /:cid → Reemplazar productos
 
-Home (/)
-Lista estática de productos.
+PUT /:cid/products/:pid → Actualizar cantidad
 
-RealTime Products (/realtimeproducts)
+DELETE /:cid/products/:pid → Eliminar producto
 
-Lista actualizada automáticamente
+DELETE /:cid → Vaciar carrito
 
-Formulario para agregar
+🖼️ Vistas
 
-Botones para eliminar
+/products → Productos con paginación y botón “Agregar al carrito”
 
-Cambios en tiempo real mediante WebSockets
+/products/:pid → Detalle del producto
 
-🔄 Actualización en tiempo real
+/carts/:cid → Carrito específico
 
-Cada vez que se crea o elimina un producto:
-
-El servidor emite io.emit("update-products")
-
-La vista /realtimeproducts se actualiza automáticamente
-
-Incluye animaciones suaves (fade-in / fade-out)
-
-💾 Persistencia
-
-Los datos se guardan en:
-
-src/data/products.json
-src/data/carts.json
-
-
-Gestionados por:
-
-ProductManager
-
-CartManager
+/realtimeproducts → Productos en tiempo real (extra)

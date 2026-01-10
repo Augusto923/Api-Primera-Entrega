@@ -1,0 +1,35 @@
+{{!< layouts/main}}
+
+<h1>{{product.title}}</h1>
+
+<p class="fs-4">Precio: <strong>${{product.price}}</strong></p>
+
+{{#if product.category}}
+<p>Categoría: {{product.category}}</p>
+{{/if}}
+
+<button
+  class="btn btn-success"
+  onclick="addToCart('{{product._id}}')">
+  Agregar al carrito
+</button>
+
+<a href="/products" class="btn btn-secondary ms-2">Volver</a>
+
+<script>
+  async function addToCart(pid) {
+    const cartId = localStorage.getItem("cartId");
+
+    if (!cartId) {
+      const res = await fetch("/api/carts", { method: "POST" });
+      const cart = await res.json();
+      localStorage.setItem("cartId", cart._id);
+    }
+
+    await fetch(`/api/carts/${localStorage.getItem("cartId")}/product/${pid}`, {
+      method: "POST"
+    });
+
+    alert("Producto agregado al carrito");
+  }
+</script>

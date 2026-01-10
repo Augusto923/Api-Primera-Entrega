@@ -1,0 +1,22 @@
+{{!< layouts/main}}
+
+<h1>Mi carrito</h1>
+
+{{#if products.length}}
+  <ul class="list-group">
+    {{#each products}}
+      <li class="list-group-item d-flex justify-content-between">
+        <div>
+          <strong>{{this.product.title}}</strong>
+          <br>
+          Cantidad: {{this.quantity}}
+        </div>
+        <span>${{this.product.price}}</span>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>No hay productos en el carrito</p>
+{{/if}}
+
+<a href="/products" class="btn btn-primary mt-3">Seguir comprandoo</a>
